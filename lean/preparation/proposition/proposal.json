@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(M,S,n,k)$ be the number of indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,\\ldots,M\\}$",
+      "id": "indexed-count",
+      "lean_fragment": "  let count : ℕ → ℕ → ℕ → ℕ → ℕ := fun M S n k =>\n    Nat.card {a : Fin (n + 1) × Fin (k + 1) → Fin (M + 1) //",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "in every contiguous $2\\times2$ block the absolute difference between the two diagonal sums is $S$. Each legal filling of the indexed array is counted once.",
+      "id": "block-stress",
+      "lean_fragment": "      ∀ (r : Fin n) (c : Fin k),\n        Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) +\n          ((a (r.succ, c.succ)).val : ℤ) -\n          (((a (r.castSucc, c.succ)).val : ℤ) +\n            ((a (r.succ, c.castSucc)).val : ℤ))) = S}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters $M$ and $S$ are nonnegative integers. The indices $n$ and $k$ and the extension parameter $i$ are positive integers.",
+      "id": "positive-indices",
+      "lean_fragment": "  ∀ (i n k : ℕ), 1 ≤ i → 1 ≤ n → 1 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hardin gives an empirical comparison for $i=1,2,3$ and signals a possible continuation with “(..?)”. Does the equality\n$$\nC(5+i,5+2i,n,k)=C(6,7,n,k)\n$$\nhold for all positive integers $i,n,k$?",
+      "id": "alphabet-extension",
+      "lean_fragment": "  ∀ (i n k : ℕ), 1 ≤ i → 1 ≤ n → 1 ≤ k →\n    count (5 + i) (5 + 2 * i) n k = count 6 7 n k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c589c74f737e4d091938fe0feb8ea8e4e9320cb1",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement expresses the alphabet extension for every positive extension parameter and every positive pair of table indices. It compares each indexed count with the entry’s baseline.",
+      "credit": "R. H. Hardin recorded the comparison and asked about its continuation in the OEIS entry. The TrureTuring team later proved a fixed deficit counting theorem that supplies the full affirmative answer.",
+      "motivation": "Hardin observed that increasing the alphabet bound by one and the prescribed absolute diagonal sum difference by two left the table counts unchanged in the listed cases. He asked whether the pattern continued.",
+      "statement": "Let $C(M,S,n,k)$ be the number of indexed $(n+1)\\times(k+1)$ arrays with entries in $\\{0,\\ldots,M\\}$ such that in every contiguous $2\\times2$ block the absolute difference between the two diagonal sums is $S$. Each legal filling of the indexed array is counted once.\n\nHardin gives an empirical comparison for $i=1,2,3$ and signals a possible continuation with “(..?)”. Does the equality\n$$\nC(5+i,5+2i,n,k)=C(6,7,n,k)\n$$\nhold for all positive integers $i,n,k$?",
+      "title": "Hardin’s alphabet extension question for constant-stress arrays in OEIS A235319"
+    },
+    "zh": {
+      "contribution": "形式化题面把延伸参数和两个数表下标都明确取为任意正整数，并将对应矩形的带下标数组计数与条目给定的基准计数比较。",
+      "credit": "R. H. Hardin 在整数数列在线百科全书条目中记录经验比较并询问能否继续。TrureTuring 团队后来证明的固定亏量计数定理给出完整的肯定答案。",
+      "motivation": "Hardin 观察到，在列出的情形中，每次把字母表的上界增大一并把规定的对角线元素和之差的绝对值增大二，数表中的计数保持不变。他询问这一规律是否会继续。",
+      "statement": "令 $C(M,S,n,k)$ 表示满足以下条件的带行列下标的 $(n+1)\\times(k+1)$ 数组数目。每个元素属于 $\\{0,\\ldots,M\\}$，且每个连续 $2\\times2$ 子块的两条对角线元素和之差的绝对值均为 $S$。每种合法填法计一次。\n\nHardin 给出了 $i=1,2,3$ 时的经验比较，并用“(..?)”询问这种现象是否继续。对任意正整数 $i,n,k$，是否都有\n$$\nC(5+i,5+2i,n,k)=C(6,7,n,k)\\,?\n$$",
+      "title": "Hardin 在 OEIS A235319 中的恒应力数组字母表延伸问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-204650-4E2C-HardinA235319AlphabetExtension",
+  "review_scope": {
+    "boundary_cases": "The smallest positive index pair has a single block. The first extension parameter recovers the baseline, and the fourth is the first omitted value in the empirical list.",
+    "correspondence": {
+      "conclusion": "For every admissible triple, the count with jointly increasing alphabet and stress equals the fixed count defined in the entry name.",
+      "correspondence": "The two argument pairs in Lean are the moving pair in the comments and the baseline pair in the name. The original table index convention fixes the two positive dimension indices.",
+      "definitions": "The finite product of index sets, inclusive finite alphabet, unsigned diagonal difference and cardinality express the count of legal indexed arrays.",
+      "hypotheses": "Both table indices start at one. The continuation ranges over positive extension parameters. The alphabet bound and stress are nonnegative integers.",
+      "reviewer": "site-review-5XqHUc3LCwsVZJB-xfmWEC-G1IBvNy7UyyX1skfsty8",
+      "scope": "Hardin’s comment poses the continuation question. The fixed deficit theorem supplies the later proof, and the formula section records a distinct recurrence.",
+      "source_statement": "The empirical comment immediately after the opening table records three cases and signals continuation. The entry name supplies the baseline and the offset and table give the index convention."
+    },
+    "dependencies": "The target uses Mathlib for finite domains, integer absolute value and cardinality. The separate solution cites the pinned TrureTuring fixed deficit theorem for the same indexed count.",
+    "domains": "The alphabet contains all integers from zero through the bound. Stress is natural, diagonal subtraction is integral, and the extension parameter and table indices are positive naturals.",
+    "nonvacuity": "The hypotheses hold for the smallest triple and for triples beyond the listed range. The original entry supplies a positive first count and examples with both signs of the diagonal difference.",
+    "preparer": "site-publication-c589c74f737e4d091938fe0feb8ea8e4e9320cb1",
+    "reviewer": "site-review-5XqHUc3LCwsVZJB-xfmWEC-G1IBvNy7UyyX1skfsty8",
+    "source_sha256": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945",
+    "target_digest": "4ce2d5b5f4501358d00fc902fc1827e5817a7fef52e3316847192d299a53097a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "OEIS A235319, empirical comment immediately after the opening table, read with the name and offset.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin recorded the empirical comparison and asked about its continuation. The TrureTuring team’s fixed-deficit counting theorem proves the full extension.",
+    "revision": "c589c74f737e4d091938fe0feb8ea8e4e9320cb1",
+    "sha256": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945"
+  },
+  "source_digest": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945",
+  "sources": {
+    "README.md": {
+      "sha256": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let count : ℕ → ℕ → ℕ → ℕ → ℕ := fun M S n k =>\n    Nat.card {a : Fin (n + 1) × Fin (k + 1) → Fin (M + 1) //\n      ∀ (r : Fin n) (c : Fin k),\n        Int.natAbs (((a (r.castSucc, c.castSucc)).val : ℤ) +\n          ((a (r.succ, c.succ)).val : ℤ) -\n          (((a (r.castSucc, c.succ)).val : ℤ) +\n            ((a (r.succ, c.castSucc)).val : ℤ))) = S}\n  ∀ (i n k : ℕ), 1 ≤ i → 1 ≤ n → 1 ≤ k →\n    count (5 + i) (5 + 2 * i) n k = count 6 7 n k\n",
+    "state": "preparing",
+    "target_digest": "4ce2d5b5f4501358d00fc902fc1827e5817a7fef52e3316847192d299a53097a"
+  },
+  "target_id": "proposition"
+}

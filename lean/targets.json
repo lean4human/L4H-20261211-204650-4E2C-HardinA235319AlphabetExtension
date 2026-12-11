@@ -24,6 +24,30 @@
           "value": "本题询问字母表与对角线和之差按 Hardin 给出的规律同时增大时，计数是否在每个正下标矩形中保持不变。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest positive index pair has a single block. The first extension parameter recovers the baseline, and the fourth is the first omitted value in the empirical list.",
+        "correspondence": {
+          "conclusion": "For every admissible triple, the count with jointly increasing alphabet and stress equals the fixed count defined in the entry name.",
+          "correspondence": "The two argument pairs in Lean are the moving pair in the comments and the baseline pair in the name. The original table index convention fixes the two positive dimension indices.",
+          "definitions": "The finite product of index sets, inclusive finite alphabet, unsigned diagonal difference and cardinality express the count of legal indexed arrays.",
+          "hypotheses": "Both table indices start at one. The continuation ranges over positive extension parameters. The alphabet bound and stress are nonnegative integers.",
+          "reviewer": "site-review-5XqHUc3LCwsVZJB-xfmWEC-G1IBvNy7UyyX1skfsty8",
+          "scope": "Hardin’s comment poses the continuation question. The fixed deficit theorem supplies the later proof, and the formula section records a distinct recurrence.",
+          "source_statement": "The empirical comment immediately after the opening table records three cases and signals continuation. The entry name supplies the baseline and the offset and table give the index convention."
+        },
+        "dependencies": "The target uses Mathlib for finite domains, integer absolute value and cardinality. The separate solution cites the pinned TrureTuring fixed deficit theorem for the same indexed count.",
+        "domains": "The alphabet contains all integers from zero through the bound. Stress is natural, diagonal subtraction is integral, and the extension parameter and table indices are positive naturals.",
+        "evidence": {
+          "audit_sha256": "0dd6d9f9b0228c0d3276771c641e88df72ff48e370076bbc6953f5acf627d6cd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "75aa859605747fe364509546ddfe4bd54820697f4640946e6cc2a48dfaf7b521"
+        },
+        "nonvacuity": "The hypotheses hold for the smallest triple and for triples beyond the listed range. The original entry supplies a positive first count and examples with both signs of the diagonal difference.",
+        "preparer": "site-publication-c589c74f737e4d091938fe0feb8ea8e4e9320cb1",
+        "reviewer": "site-review-5XqHUc3LCwsVZJB-xfmWEC-G1IBvNy7UyyX1skfsty8",
+        "source_sha256": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945",
+        "target_digest": "4ce2d5b5f4501358d00fc902fc1827e5817a7fef52e3316847192d299a53097a"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "c589c74f737e4d091938fe0feb8ea8e4e9320cb1",
         "sha256": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ce2d5b5f4501358d00fc902fc1827e5817a7fef52e3316847192d299a53097a"
     }
   }
