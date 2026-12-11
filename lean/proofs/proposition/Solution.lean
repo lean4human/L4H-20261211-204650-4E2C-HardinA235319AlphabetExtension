@@ -6,7 +6,7 @@ open D5.S3.Combinatorics.TraceAvoidingArrays.Recurrence.HardinA235280A235310Alph
   (C Legal count_eq)
 
 theorem wishpool_solution : wishpool_target_prop := by
-  unfold wishpool_target_prop
+  dsimp only [wishpool_target_prop]
   intro i n k hi hn hk
   have hdeficit : 5 < 5 + i := by omega
   have hstress : 2 * (5 + i) - 5 = 5 + 2 * i := by omega
