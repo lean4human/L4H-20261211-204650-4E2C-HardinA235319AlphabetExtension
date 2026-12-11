@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoint symbols belong to the finite alphabet. When both table indices are one, the grid has two rows and two columns and contains exactly one block.",
+      "clause": "indexed-count",
+      "conclusion": "Each legal filling with fixed coordinates contributes exactly once. The resulting natural number is the count described by the original table entry.",
+      "definitions": "A function on the product of the row and column index sets specifies one indexed filling. The finite codomain includes both endpoints of the alphabet, and the cardinality counts the legal subtype.",
+      "dependencies": "Mathlib supplies the finite index types and the cardinality of the legal subtype. The later theorem concerns this same indexed count.",
+      "hypotheses": "The upper bound and stress are natural numbers. The rows and columns in the published question have positive indices, as enforced by the hypotheses of the equality.",
+      "nonvacuity": "The baseline two by two grid with top row six and zero and bottom row five and six satisfies the stress rule and contributes to the count.",
+      "quantifiers": "The count is defined for each choice of two nonnegative parameters and two natural indices. The equality later quantifies the indices independently.",
+      "scope_and_credit": "Hardin’s entry name and empirical comment identify the rectangular array model. The local count notation and finite type encoding express that model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last starting row and column reach the final row and column using the successor indices. The smallest positive pair requires just one block test.",
+      "clause": "block-stress",
+      "conclusion": "A filling is legal exactly when every contiguous block has absolute diagonal sum difference equal to the prescribed stress.",
+      "definitions": "The two equal offset corners give the main diagonal and the two mixed offset corners give the antidiagonal. The entries are cast to integers before subtraction and absolute value.",
+      "dependencies": "The original entry provides the block rule. The finite index operations locate valid corners and the integer absolute value returns the unsigned difference.",
+      "hypotheses": "Each corner lies in the stated finite alphabet. All contiguous blocks of a given grid must have the same prescribed natural stress.",
+      "nonvacuity": "Two grids printed in Hardin’s example have top left signed differences of seven and negative seven. Both satisfy the same absolute stress condition.",
+      "quantifiers": "Every valid starting row and column is tested. The two finite starting index sets enumerate all contiguous blocks of two rows and two columns exactly once.",
+      "scope_and_credit": "The block rule comes from Hardin’s OEIS entry and is corroborated by the printed grids. The Lean predicate uses the same contiguous blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extension parameter one recovers the baseline, and either table index can be one. The lower bounds start at one in all three positions.",
+      "clause": "positive-indices",
+      "conclusion": "Each admissible triple yields a count comparison for the same row and column dimensions and its prescribed alphabet and stress pair.",
+      "definitions": "The table indices are one less than the grid dimensions. The extension parameter selects the alphabet bound and stress together.",
+      "dependencies": "The entry name, offset and opening table establish the index convention together. Natural number order expresses each lower bound in Lean.",
+      "hypotheses": "The three lower bounds give positive table indices and a positive extension parameter. The first sequence index and opening table agree with the positive rectangular convention.",
+      "nonvacuity": "The triple with every parameter equal to one satisfies the three hypotheses. Hardin lists the corresponding initial count as one hundred and twelve.",
+      "quantifiers": "The equality quantifies independently over the extension parameter and the row and column indices, with each at least one.",
+      "scope_and_credit": "Hardin lists the first three positive extension parameters and asks about continuation. The frozen question makes that continuation explicit for every positive extension parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first parameter value gives the baseline. Two and three are additional observed values, and four is the first value beyond the listed range.",
+      "clause": "alphabet-extension",
+      "conclusion": "The target asserts equality of the two counts for the same dimensions. A proof of the equality yields an affirmative answer to the proposed continuation.",
+      "definitions": "The left count has alphabet bound five plus the extension parameter and stress five plus twice that parameter. The right count has fixed bound six and stress seven.",
+      "dependencies": "The source name gives the baseline and the comment gives the moving parameters. The later TrureTuring theorem specializes to both counts at deficit five.",
+      "hypotheses": "The empirical comment explicitly lists one through three and appends a continuation question. The frozen formulation asks for the same equality for every positive value.",
+      "nonvacuity": "At extension parameter four the two counts use different alphabets and stresses in the same grid dimensions. The universal claim includes such admissible triples.",
+      "quantifiers": "The comparison is one universal statement over the positive extension parameter and both independently positive table indices.",
+      "scope_and_credit": "Hardin’s comment supplies the original continuation question. TrureTuring supplies the later counting theorem, and the same entry’s formula section poses a distinct recurrence claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "75aa859605747fe364509546ddfe4bd54820697f4640946e6cc2a48dfaf7b521",
+  "repository": "lean4human/L4H-20261211-204650-4E2C-HardinA235319AlphabetExtension",
+  "reviewer_operation": "site-review-5XqHUc3LCwsVZJB-xfmWEC-G1IBvNy7UyyX1skfsty8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hardin’s OEIS entry name supplies the baseline, the opening table and offset establish the positive index convention, and the following empirical comment supplies the moving alphabet, stress and continuation question. The example confirms the unsigned diagonal difference. The four anchored clauses cover the indexed count, its block rule, admissible indices and the full equality. The formula section poses a distinct recurrence claim.",
+  "source_digest": "ec577e1050f2bea0040035c61d47f65cd215f029780c1efdd9422039b524e945",
+  "target_id": "proposition"
+}
